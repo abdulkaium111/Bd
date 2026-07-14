@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Celebration</title>
+    
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css?family=Signika:400,700" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           CSS STYLESHEET (stylesheet.css)
+           ========================================== */
+        body {
+            background-color: #000;
+            -webkit-transition: background-color linear 5s;
+            -moz-transition: background-color linear 5s;
+            -o-transition: background-color linear 5s;
+            -ms-transition: background-color linear 5s;
+            transition: background-color linear 5s;
+            overflow-x: hidden;
+        }
+        .container {
+            display: none;
+        }
+        .peach {
+            background-color: #FFDAB9;
+        }
+        .peach-after {
+            -webkit-animation: peach_alive linear 8s infinite;
+            -moz-animation: peach_alive linear 8s infinite;
+            -o-animation: peach_alive linear 8s infinite;
+            -ms-animation: peach_alive linear 8s infinite;
+            animation: peach_alive linear 8s infinite;
+        }
+
+        @keyframes peach_alive {
+            0% { background-color: #FFDAB9; }
+            25% { background-color: #FFE4B5; }
+            50% { background-color: #FFDAB9; }
+            75% { background-color: #FFEFD5; }
+            100% { background-color: #FFDAB9; }
+        }
+
+        .bulb {
+            width: 50px;
+            height: 50px;
+            margin: auto;
+            background-repeat: no-repeat;
+            background-position: center 0px;
+            background-size: 50px 50px;
+        }
+        .bulb-holder {
+            height: 70px;
+        }
+
+        /* Bulb Glow Animations */
+        .bulb-glow-yellow { background-image: url('bulb_yellow.png'); animation: bulb_glow_yellow linear 5s; }
+        @keyframes bulb_glow_yellow {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_yellow.png'); opacity: 1; }
+        }
+
+        .bulb-glow-red { background-image: url('bulb_red.png'); animation: bulb_glow_red linear 5s; }
+        @keyframes bulb_glow_red {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_red.png'); opacity: 1; }
+        }
+
+        .bulb-glow-blue { background-image: url('bulb_blue.png'); animation: bulb_glow_blue linear 5s; }
+        @keyframes bulb_glow_blue {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_blue.png'); opacity: 1; }
+        }
+
+        .bulb-glow-green { background-image: url('bulb_green.png'); animation: bulb_glow_green linear 5s; }
+        @keyframes bulb_glow_green {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_green.png'); opacity: 1; }
+        }
+
+        .bulb-glow-pink { background-image: url('bulb_pink.png'); animation: bulb_glow_pink linear 5s; }
+        @keyframes bulb_glow_pink {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_pink.png'); opacity: 1; }
+        }
+
+        .bulb-glow-orange { background-image: url('bulb_orange.png'); animation: bulb_glow_orange linear 5s; }
+        @keyframes bulb_glow_orange {
+            0% { background-image: url('bulb.png'); opacity: 0; }
+            50% { opacity: 1; }
+            100% { background-image: url('bulb_orange.png'); opacity: 1; }
+        }
+
+        /* After Music Bulb Flash Loops */
+        .bulb-glow-yellow-after { background-image: url('bulb_yellow.png'); animation: bulb_glow_yellow_after linear 1s infinite; }
+        @keyframes bulb_glow_yellow_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_yellow.png'); } }
+
+        .bulb-glow-red-after { background-image: url('bulb_red.png'); animation: bulb_glow_red_after linear 1.2s infinite; }
+        @keyframes bulb_glow_red_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_red.png'); } }
+
+        .bulb-glow-blue-after { background-image: url('bulb_blue.png'); animation: bulb_glow_blue_after linear 1.4s infinite; }
+        @keyframes bulb_glow_blue_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_blue.png'); } }
+
+        .bulb-glow-green-after { background-image: url('bulb_green.png'); animation: bulb_glow_green_after linear 1.8s infinite; }
+        @keyframes bulb_glow_green_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_green.png'); } }
+
+        .bulb-glow-pink-after { background-image: url('bulb_pink.png'); animation: bulb_glow_pink_after linear 2s infinite; }
+        @keyframes bulb_glow_pink_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_pink.png'); } }
+
+        .bulb-glow-orange-after { background-image: url('bulb_orange.png'); animation: bulb_glow_orange_after linear 2.2s infinite; }
+        @keyframes bulb_glow_orange_after { 0%, 100% { background-image: url('bulb.png'); } 50% { background-image: url('bulb_orange.png'); } }
+
+        audio { display: none; }
+
+        .bannar {
+            max-width: 100%;
+            transform: translate(0px,-500px);
+        }
+        .bannar-come {
+            animation: bannar_come linear 6s forwards;
+            transform: translate(0px,0px);
+        }
+        @keyframes bannar_come {
+            0% { transform: translate(0px,-1000px); }
+            33% { transform: translate(0px,0px) rotate(10deg); }
+            66% { transform: translate(0px,100px) rotate(-10deg); }
+            100% { transform: translate(0px,0px); }
+        }
+
+        .balloons {
+            position: fixed;
+            bottom: -200px;
+            opacity: 0.6;
+            z-index: 99;
+            width: 100px;
+            height: 183px;
+            background-repeat: no-repeat;
+            background-size: 100px 183px;
+        }
+        .balloons h2 {
+            text-transform: uppercase;
+            font-family: 'Signika', sans-serif;
+            font-size: 50px;
+            color: #BF4136;
+            text-shadow: 5px 5px 5px #FFF;
+            display: none;
+        }
+        #b1,#b11 { background-image: url('b1.png'); }
+        #b2,#b22 { background-image: url('b2.png'); }
+        #b3,#b33 { background-image: url('b3.png'); }
+        #b4,#b44 { background-image: url('b4.png'); }
+        #b5,#b55 { background-image: url('b5.png'); }
+        #b6,#b66 { background-image: url('b6.png'); }
+        #b7,#b77 { background-image: url('b7.png'); }
+
+        .balloons-rotate-behaviour-one { animation: balloons_rotate_one linear 10s infinite; transform: rotate(30deg); }
+        @keyframes balloons_rotate_one { 0%, 100% { transform: rotate(30deg); } 50% { transform: rotate(-30deg); } }
+
+        .balloons-rotate-behaviour-two { animation: balloons_rotate_two linear 10s infinite; transform: rotate(-20deg); }
+        @keyframes balloons_rotate_two { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+
+        .balloon-border { position: fixed; top:100%; opacity: 0.5; z-index: 9999; }
+        .control-panel { position: fixed; bottom: 0; padding:10px 0px; }
+        #play, #bannar_coming, #balloons_flying, #cake_fadein, #light_candle, #wish_message, #story { display: none; }
+        .cake-cover { margin-top: 50px; }
+        
+        .message { margin-top: 200px; display: none; }
+        .message p {
+            font-family: 'Signika', sans-serif;
+            font-size: 30px;
+            text-transform: uppercase;
+            color: #C4515C;
+            text-shadow: 2px 2px 2px #FFF;
+            display: none;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            border-color: #466baf;
+            padding: 10px;
+            text-transform: uppercase;
+            font-family: 'Signika', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            background-color: #466baf;
+            cursor: pointer;
+        }
+        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+            border-color: #fff;
+            color: #fff;
+            background-color: #466baf;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading">Loading assets...</div>
+
+    <div class="container">
+        <div class="bulb-holder">
+            <div class="bulb" id="bulb_yellow"></div>
+            <div class="bulb" id="bulb_red"></div>
+            <div class="bulb" id="bulb_blue"></div>
+            <div class="bulb" id="bulb_green"></div>
+            <div class="bulb" id="bulb_pink"></div>
+            <div class="bulb" id="bulb_orange"></div>
+        </div>
+
+        <audio class="song" controls>
+            <source src="hbd.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <img src="banner.png" class="bannar" alt="Banner">
+        
+        <div class="cake-cover">
+            <div class="cake" style="display:none;">
+                <div class="fuego" style="display:none;">🔥</div> </div>
+        </div>
+
+        <div class="balloon-border">
+            <div class="balloons" id="b1"><h2>H</h2></div>
+            <div class="balloons" id="b2"><h2>B</h2></div>
+            <div class="balloons" id="b3"><h2>D</h2></div>
+            <div class="balloons" id="b4"><h2>!</h2></div>
+            <div class="balloons" id="b5"></div>
+            <div class="balloons" id="b6"></div>
+            <div class="balloons" id="b7"></div>
+        </div>
+
+        <div class="message">
+            <p>Story paragraph 1...</p>
+            <p>Story paragraph 2...</p>
+            </div>
+
+        <div class="control-panel">
+            <button id="turn_on" class="btn-primary">Turn On Lights</button>
+            <button id="play" class="btn-primary">Play Music</button>
+            <button id="bannar_coming" class="btn-primary">Let's Decorate</button>
+            <button id="balloons_flying" class="btn-primary">Fly Balloons</button>
+            <button id="cake_fadein" class="btn-primary">Bring Cake</button>
+            <button id="light_candle" class="btn-primary">Light Candle</button>
+            <button id="wish_message" class="btn-primary">Make a Wish</button>
+            <button id="story" class="btn-primary">A Story For You</button>
+        </div>
+    </div>
+
+    <script>
+        $(window).load(function(){
+            $('.loading').fadeOut('fast');
+            $('.container').fadeIn('fast');
+        });
+
+        $('document').ready(function(){
+            var vw;
+            $(window).resize(function(){
+                 vw = $(window).width()/2;
+                $('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+                $('#b11').animate({top:240, left: vw-350},500);
+                $('#b22').animate({top:240, left: vw-250},500);
+                $('#b33').animate({top:240, left: vw-150},500);
+                $('#b44').animate({top:240, left: vw-50},500);
+                $('#b55').animate({top:240, left: vw+50},500);
+                $('#b66').animate({top:240, left: vw+150},500);
+                $('#b77').animate({top:240, left: vw+250},500);
+            });
+
+            $('#turn_on').click(function(){
+                $('#bulb_yellow').addClass('bulb-glow-yellow');
+                $('#bulb_red').addClass('bulb-glow-red');
+                $('#bulb_blue').addClass('bulb-glow-blue');
+                $('#bulb_green').addClass('bulb-glow-green');
+                $('#bulb_pink').addClass('bulb-glow-pink');
+                $('#bulb_orange').addClass('bulb-glow-orange');
+                $('body').addClass('peach');
+                $(this).fadeOut('slow').delay(5000).promise().done(function(){
+                    $('#play').fadeIn('slow');
+                });
+            });
+
+            $('#play').click(function(){
+                var audio = $('.song')[0];
+                if(audio) audio.play();
+                $('#bulb_yellow').addClass('bulb-glow-yellow-after');
+                $('#bulb_red').addClass('bulb-glow-red-after');
+                $('#bulb_blue').addClass('bulb-glow-blue-after');
+                $('#bulb_green').addClass('bulb-glow-green-after');
+                $('#bulb_pink').addClass('bulb-glow-pink-after');
+                $('#bulb_orange').addClass('bulb-glow-orange-after');
+                $('body').css('background-color','#FFF'); // Fixed a typo 'backgroud-color' here
+                $('body').addClass('peach-after');
+                $(this).fadeOut('slow').delay(6000).promise().done(function(){
+                    $('#bannar_coming').fadeIn('slow');
+                });
+            });
+
+            $('#bannar_coming').click(function(){
+                $('.bannar').addClass('bannar-come');
+                $(this).fadeOut('slow').delay(6000).promise().done(function(){
+                    $('#balloons_flying').fadeIn('slow');
+                });
+            });
+
+            function loopOne() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b1').animate({left:randleft,bottom:randtop},10000,function(){ loopOne(); });
+            }
+            function loopTwo() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b2').animate({left:randleft,bottom:randtop},10000,function(){ loopTwo(); });
+            }
+            function loopThree() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b3').animate({left:randleft,bottom:randtop},10000,function(){ loopThree(); });
+            }
+            function loopFour() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b4').animate({left:randleft,bottom:randtop},10000,function(){ loopFour(); });
+            }
+            function loopFive() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b5').animate({left:randleft,bottom:randtop},10000,function(){ loopFive(); });
+            }
+            function loopSix() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b6').animate({left:randleft,bottom:randtop},10000,function(){ loopSix(); });
+            }
+            function loopSeven() {
+                var randleft = 1000*Math.random();
+                var randtop = 500*Math.random();
+                $('#b7').animate({left:randleft,bottom:randtop},10000,function(){ loopSeven(); });
+            }
+
+            $('#balloons_flying').click(function(){
+                $('.balloon-border').animate({top:-500},8000);
+                $('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
+                $('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
+                loopOne(); loopTwo(); loopThree(); loopFour(); loopFive(); loopSix(); loopSeven();
+                
+                $(this).fadeOut('slow').delay(5000).promise().done(function(){
+                    $('#cake_fadein').fadeIn('slow');
+                });
+            }); 
+
+            $('#cake_fadein').click(function(){
+                $('.cake').fadeIn('slow');
+                $(this).fadeOut('slow').delay(3000).promise().done(function(){
+                    $('#light_candle').fadeIn('slow');
+                });
+            });
+
+            $('#light_candle').click(function(){
+                $('.fuego').fadeIn('slow');
+                $(this).fadeOut('slow').promise().done(function(){
+                    $('#wish_message').fadeIn('slow');
+                });
+            });
+                
+            $('#wish_message').click(function(){
+                vw = $(window).width()/2;
+                $('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+                $('#b1').attr('id','b11');
+                $('#b2').attr('id','b22');
+                $('#b3').attr('id','b33');
+                $('#b4').attr('id','b44');
+                $('#b5').attr('id','b55');
+                $('#b6').attr('id','b66');
+                $('#b7').attr('id','b77');
+                $('#b11').animate({top:240, left: vw-350},500);
+                $('#b22').animate({top:240, left: vw-250},500);
+                $('#b33').animate({top:240, left: vw-150},500);
+                $('#b44').animate({top:240, left: vw-50},500);
+                $('#b55').animate({top:240, left: vw+50},500);
+                $('#b66').animate({top:240, left: vw+150},500);
+                $('#b77').animate({top:240, left: vw+250},500);
+                $('.balloons').css('opacity','0.9');
+                $('.balloons h2').fadeIn(3000);
+                $(this).fadeOut('slow').delay(3000).promise().done(function(){
+                    $('#story').fadeIn('slow');
+                });
+            });
+            
+            $('#story').click(function(){
+                $(this).fadeOut('slow');
+                $('.cake').fadeOut('fast').promise().done(function(){
+                    $('.message').fadeIn('slow');
+                });
+                
+                function msgLoop (i) {
+                    $("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
+                        i = i + 1;
+                        $("p:nth-child("+i+")").fadeIn('slow').delay(1000);
+                        if(i == 50){
+                            $("p:nth-child(49)").fadeOut('slow').promise().done(function () {
+                                $('.cake').fadeIn('fast');
+                            });
+                        } else {
+                            msgLoop(i);
+                        }           
+                    });
+                }
+                msgLoop(0);
+            });
+        });
+    </script>
+</body>
+</html>
